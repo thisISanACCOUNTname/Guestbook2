@@ -1,0 +1,15 @@
+@model Guestbook.Models.Comment
+@{
+    ViewData["Title"] = "Comment Details";
+}
+
+<h2>Comment Details</h2>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Name</h5>
+        <h6 class="card-subtitle mb-2 text-muted">@Model.CreatedAt.ToLocalTime().ToString("g")</h6>
+        <p class="card-text">@Model.Message</p>
+        <a asp-area="Admin" asp-controller="Comments" asp-action="Edit" asp-route-id="@Model.Id" class="card-link">Edit</a>
+        <a asp-area="Admin" asp-controller="Comments" asp-action="Index" class="card-link">Back to list</a>
+    </div>
+</div>

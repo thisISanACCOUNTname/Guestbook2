@@ -1,0 +1,62 @@
+﻿@model IEnumerable<Guestbook.Models.Comment>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Hi! Welcome to my website! Leave me a comment, if you'd like. :)</h1>
+</div>
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <h3>Guestbook</h3>
+        <div class="list-group mb-4">
+            @foreach (var c in Model)
+            {
+                <div class="list-group-item">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">@(!string.IsNullOrWhiteSpace(c.Name) ? c.Name : "Anonymous")</h5>
+                        <small class="text-muted">@c.CreatedAt.ToLocalTime().ToString("g")</small>
+                    </div>
+                    <p class="mb-1">@Html.Raw(System.Net.WebUtility.HtmlEncode(c.Message).Replace("\n", "<br />"))</p>
+
+                    <div class="mt-2">
+                        <form asp-controller="Comments" asp-action="Like" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@c.Id" />
+                            <input type="hidden" name="returnUrl" value="@Url.Action("Index", "Home")" />
+                            <button type="submit" class="btn btn-outline-success btn-sm">👍 @c.Likes</button>
+                        </form>
+
+                        <form asp-controller="Comments" asp-action="Dislike" method="post" class="d-inline ms-2">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@c.Id" />
+                            <input type="hidden" name="returnUrl" value="@Url.Action("Index", "Home")" />
+                            <button type="submit" class="btn btn-outline-danger btn-sm">👎 @c.Dislikes</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <form asp-controller="Home" asp-action="Create" method="post">
+                    <div class="mb-3">
+                        <label for="Name" class="form-label">Name</label>
+                        <input id="Name" name="Name" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="Message" class="form-label">Message</label>
+                        <textarea id="Message" name="Message" class="form-control" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign Guestbook</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

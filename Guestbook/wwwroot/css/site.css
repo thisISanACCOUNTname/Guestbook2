@@ -1,0 +1,137 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+  background-color: #fff;
+  color: #000;
+  transition: background-color .35s ease, color .35s ease;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+/* Dark theme styles */
+body.dark {
+  background-color: #0b0b0b;
+  color: #f0f0f0;
+}
+
+body.dark .card,
+body.dark .list-group-item,
+body.dark .container,
+body.dark .navbar,
+body.dark .table,
+body.dark .footer,
+body.dark .card-body {
+  background-color: #121212 !important;
+  color: #f0f0f0 !important;
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease;
+}
+
+/* Ensure small/muted text is readable in dark mode */
+body.dark .text-muted,
+body.dark small.text-muted,
+body.dark .small,
+body.dark .card .small,
+body.dark .list-group-item small.text-muted {
+  color: rgba(255,255,255,0.85) !important;
+}
+
+/* placeholders in dark mode */
+body.dark ::placeholder { color: rgba(255,255,255,0.6) !important; }
+
+body.dark a { color: #9ecbff; }
+body.dark .nav-link { color: rgba(255,255,255,0.9) !important; }
+body.dark .form-control { background-color: #1a1a1a; color: #fff; border-color: #2a2a2a; }
+body.dark .btn { border-color: #2a2a2a; }
+
+/* Style tables in dark mode so admin tables are readable */
+body.dark .table {
+  background-color: transparent !important;
+  color: #f0f0f0 !important;
+}
+body.dark .table thead th,
+body.dark .table tbody td {
+  background-color: transparent !important;
+  color: #f0f0f0 !important;
+  border-color: #2a2a2a !important;
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease;
+}
+
+/* Button color changes: primary -> green and primary button text black always */
+.btn {
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+
+.btn-primary {
+  background-color: #0FFF50 !important;
+  border-color: #0FFF50 !important;
+  color: #000 !important;
+}
+.btn-primary:hover, .btn-primary:focus {
+  background-color: #0cdf47 !important;
+  border-color: #0cdf47 !important;
+  color: #000 !important;
+}
+
+/* Outline buttons default to black text in light mode */
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-danger {
+  color: #000 !important;
+}
+.btn-outline-primary { border-color: #0FFF50 !important; }
+
+/* When in dark mode, outline buttons should use white text */
+body.dark .btn-outline-primary,
+body.dark .btn-outline-secondary,
+body.dark .btn-outline-danger {
+  color: #fff !important;
+  border-color: rgba(255,255,255,0.15) !important;
+}
+
+body.dark .btn-outline-secondary,
+body.dark .btn-outline-danger,
+body.dark .btn-outline-light {
+  background-color: rgba(255,255,255,0.02);
+}
+body.dark .btn-outline-secondary:hover,
+body.dark .btn-outline-danger:hover {
+  background-color: rgba(255,255,255,0.06) !important;
+  color: #fff !important;
+}
+
+/* Outline-primary hover (in dark) should use semi-transparent white background */
+body.dark .btn-outline-primary:hover {
+  background-color: rgba(255,255,255,0.06) !important;
+  color: #fff !important;
+}
+
+/* Smaller display header sizing already set; keep responsive */
+.display-4 { font-size: 2.5rem; }
+@media (min-width: 768px) {
+  .display-4 { font-size: 3rem; }
+}

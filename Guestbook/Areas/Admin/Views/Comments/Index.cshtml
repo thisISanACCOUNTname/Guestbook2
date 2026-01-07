@@ -1,0 +1,35 @@
+@model IEnumerable<Guestbook.Models.Comment>
+@{
+    ViewData["Title"] = "Manage Comments";
+}
+
+<h2>Manage Comments</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Message</th>
+            <th>Posted</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach(var c in Model) {
+    <tr>
+        <td>@(string.IsNullOrWhiteSpace(c.Name)? "Anonymous" : c.Name)</td>
+        <td>@c.Message</td>
+        <td>@c.CreatedAt.ToLocalTime().ToString("g")</td>
+        <td>
+            <a class="btn btn-sm btn-outline-primary me-1" href="@Url.Action("Details", "Comments", new { area = "Admin", id = c.Id })">Details</a>
+            <a class="btn btn-sm btn-outline-secondary me-1" href="@Url.Action("Edit", "Comments", new { area = "Admin", id = c.Id })">Edit</a>
+
+            <form asp-area="Admin" asp-controller="Comments" asp-action="Delete" asp-route-id="@c.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this comment?');">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@c.Id" />
+                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+            </form>
+        </td>
+    </tr>
+}
+    </tbody>
+</table>
