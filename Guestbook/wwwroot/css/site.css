@@ -123,7 +123,7 @@ body.dark .btn-outline-danger:hover {
   background-color: rgba(255,255,255,0.06) !important;
   color: #fff !important;
 }
-
+    
 /* Outline-primary hover (in dark) should use semi-transparent white background */
 body.dark .btn-outline-primary:hover {
   background-color: rgba(255,255,255,0.06) !important;
